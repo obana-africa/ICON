@@ -12,6 +12,74 @@
     <title>IconHolding | Home</title>
     <style>
       /* 44px is the smallest reliably tappable target on a phone. */
+      /* Utility-bar links: desktop only, so 40px rather than the full 44. */
+      /* ---- Festive layer -------------------------------------------
+         Nothing here renders on its own. The script at the foot of the
+         page builds the bar and the snow only inside the dated window,
+         so once the window passes the page is exactly as it was. */
+      .xmas-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.6rem;
+        padding: 8px 12px;
+        background: linear-gradient(90deg, #0f3b34, #2c6e63 50%, #0f3b34);
+        color: #f3d9a4;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        text-align: center;
+      }
+      @media (max-width: 420px) {
+        .xmas-bar {
+          font-size: 10px;
+          letter-spacing: 1px;
+          padding: 7px 8px;
+        }
+      }
+      .xmas-snow {
+        position: fixed;
+        inset: 0;
+        z-index: 15; /* under the header (20), over the page */
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .xmas-flake {
+        position: absolute;
+        top: -10vh;
+        color: #ffffff;
+        opacity: 0;
+        animation-name: xmas-fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      @keyframes xmas-fall {
+        0% {
+          transform: translate3d(0, -10vh, 0) rotate(0deg);
+          opacity: 0;
+        }
+        12% {
+          opacity: 0.5;
+        }
+        88% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: translate3d(var(--drift, 0px), 115vh, 0) rotate(300deg);
+          opacity: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .xmas-snow {
+          display: none;
+        }
+      }
+      .tap-sm {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+      }
       .tap {
         display: inline-flex;
         align-items: center;
@@ -42,74 +110,190 @@
 
   <body class="bg-gray-100">
     <header
-      class="bg-[#f5fef8] px-2 lg:px-6 py-4 flex justify-between items-center fixed left-0 right-0 top-0 z-20"
+      class="fixed left-0 right-0 top-0 z-20"
     >
-    <a href="/index.html">
-      <img
-        src="https://res.cloudinary.com/digm76oyr/image/upload/v1727883587/Asset_14_qggxqv.png"
-        class="h-10 w-auto"
-        alt="IconHolding Logo"
-      />
-    </a>
-
-      <nav class="hidden lg:flex items-center gap-3 xl:gap-6 font-semibold text-sm">
+      <!-- Utility strip: every site in the group, one tap away. Desktop only;
+           on a phone these live inside the menu instead. -->
+      <div
+        class="hidden lg:flex items-center justify-between bg-[#0f3b34] px-4 text-xs text-white/70 lg:px-6"
+      >
+        <div class="flex items-center">
+          <span class="mr-3 uppercase tracking-[2px] text-white/40">Group sites</span>
+          <a href="https://iconwholesale.africa/" target="_blank" rel="noopener" class="tap-sm px-1 hover:text-white">iconwholesale.africa</a><span class="px-1 text-white/25" aria-hidden="true">·</span><a href="https://theoutlet.ng/" target="_blank" rel="noopener" class="tap-sm px-1 hover:text-white">theoutlet.ng</a><span class="px-1 text-white/25" aria-hidden="true">·</span><a href="https://obana.africa/" target="_blank" rel="noopener" class="tap-sm px-1 hover:text-white">obana.africa</a><span class="px-1 text-white/25" aria-hidden="true">·</span><a href="https://thaja.africa/" target="_blank" rel="noopener" class="tap-sm px-1 hover:text-white">thaja.africa</a><span class="px-1 text-white/25" aria-hidden="true">·</span><a href="https://icontech.africa/" target="_blank" rel="noopener" class="tap-sm px-1 hover:text-white">icontech.africa</a>
+        </div>
         <a
-          class="tap menu-link bg-[#2c6e63] px-3 text-white rounded-lg hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all"
-          href="/index.html"
+          href="mailto:icontech@iconholding.africa"
+          class="tap-sm hover:text-white"
+          >icontech@iconholding.africa</a
         >
-          Home
-        </a>
-        <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://iconwholesale.africa/">
-          Wholesale
-        </a>
-        <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://theoutlet.ng/">
-          Retail
-        </a>
-        <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://icontech.africa/">
-          Tech &amp; Ecommerce
-        </a>
-        <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://vendor.obana.africa/">
-          Become a Vendor
-        </a>
-        <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://salesforce.obana.africa/">
-          Sales Team
-        </a>
-        <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="mailto:icontech@iconholding.africa">
-          Zoho Partnership
-        </a>
-      </nav>
+      </div>
 
-      <img
-        src="https://img.icons8.com/?size=100&id=120374&format=png"
-        class="w-10 lg:hidden cursor-pointer"
-        alt="Menu Icon"
-        id="menu-btn"
-      />
+      <div
+        class="flex items-center justify-between bg-[#f5fef8] px-2 py-4 lg:px-6"
+      >
+        <a href="/index.html">
+          <img
+            src="https://res.cloudinary.com/digm76oyr/image/upload/v1727883587/Asset_14_qggxqv.png"
+            class="h-10 w-auto"
+            alt="IconHolding Logo"
+          />
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1 xl:gap-3 font-semibold text-sm">
+          <a
+            class="tap menu-link bg-[#2c6e63] px-3 text-white rounded-lg hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all"
+            href="/index.html"
+          >
+            Home
+          </a>
+
+          <!-- The group is the point of the site, so it gets the menu. The
+               trigger is a real link, so a tap still goes somewhere on touch. -->
+          <div class="relative group">
+            <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#group">
+              Our Group<svg class="ml-1 h-3 w-3" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5.5 7.5 10 12l4.5-4.5z" /></svg>
+            </a>
+            <div
+              class="absolute left-0 top-full z-30 hidden pt-3 group-hover:block group-focus-within:block"
+            >
+              <div
+                class="w-[320px] rounded-xl border border-gray-200 bg-white p-2 shadow-xl"
+              >
+            <a
+              href="https://iconwholesale.africa/"
+              class="flex items-start gap-3 rounded-lg px-3 py-3 hover:bg-[#f5fef8] transition-colors"
+            >
+              <span
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-[11px] font-bold text-white"
+                >IW</span
+              >
+              <span>
+                <span class="block font-bold text-[#2c6e63]">Icon Wholesale</span>
+                <span class="block text-xs font-normal text-gray-500">Distribution &middot; B2B</span>
+              </span>
+            </a>
+            <a
+              href="https://theoutlet.ng/"
+              class="flex items-start gap-3 rounded-lg px-3 py-3 hover:bg-[#f5fef8] transition-colors"
+            >
+              <span
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-[11px] font-bold text-white"
+                >IR</span
+              >
+              <span>
+                <span class="block font-bold text-[#2c6e63]">Icon Retail</span>
+                <span class="block text-xs font-normal text-gray-500">TheOutlet.NG &middot; B2C</span>
+              </span>
+            </a>
+            <a
+              href="https://icontech.africa/"
+              class="flex items-start gap-3 rounded-lg px-3 py-3 hover:bg-[#f5fef8] transition-colors"
+            >
+              <span
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-[11px] font-bold text-white"
+                >IT</span
+              >
+              <span>
+                <span class="block font-bold text-[#2c6e63]">Icon Tech &amp; Ecommerce</span>
+                <span class="block text-xs font-normal text-gray-500">Technology &middot; E-commerce</span>
+              </span>
+            </a>
+                <div class="mt-1 border-t border-gray-100 pt-1">
+            <a
+              href="https://obana.africa/"
+              class="flex items-start gap-3 rounded-lg px-3 py-3 hover:bg-[#f5fef8] transition-colors"
+            >
+              <span
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-[11px] font-bold text-white"
+                >O</span
+              >
+              <span>
+                <span class="block font-bold text-[#2c6e63]">Obana</span>
+                <span class="block text-xs font-normal text-gray-500">B2B marketplace</span>
+              </span>
+            </a>
+            <a
+              href="https://thaja.africa/"
+              class="flex items-start gap-3 rounded-lg px-3 py-3 hover:bg-[#f5fef8] transition-colors"
+            >
+              <span
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-[11px] font-bold text-white"
+                >T</span
+              >
+              <span>
+                <span class="block font-bold text-[#2c6e63]">Thaja</span>
+                <span class="block text-xs font-normal text-gray-500">Storefront &amp; POS</span>
+              </span>
+            </a>
+            <a
+              href="mailto:icontech@iconholding.africa"
+              class="flex items-start gap-3 rounded-lg px-3 py-3 hover:bg-[#f5fef8] transition-colors"
+            >
+              <span
+                class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-[11px] font-bold text-white"
+                >IC</span
+              >
+              <span>
+                <span class="block font-bold text-[#2c6e63]">Icon Consulting</span>
+                <span class="block text-xs font-normal text-gray-500">Software &amp; systems</span>
+              </span>
+            </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#flow"> How It Fits </a>
+          <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#offer"> What We Do </a>
+          <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#fit"> Where You Fit </a>
+          <a class="tap menu-link px-3 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#contact"> Contact </a>
+          <a
+            class="tap ml-1 rounded-lg bg-[#2c6e63] px-4 text-white transition-all hover:bg-[#0f3b34]"
+            href="https://vendor.obana.africa/"
+            target="_blank"
+            rel="noopener"
+          >
+            Become a Vendor
+          </a>
+        </nav>
+
+        <img
+          src="https://img.icons8.com/?size=100&id=120374&format=png"
+          class="w-10 lg:hidden cursor-pointer"
+          alt="Menu Icon"
+          id="menu-btn"
+        />
+      </div>
     </header>
     <div
       id="mobile-menu"
-      class="hidden bg-[#f5fef8] px-2 lg:px-6 py-4 flex flex-col fixed left-0 right-0 top-[72px] z-20 lg:hidden"
+      class="hidden bg-[#f5fef8] px-2 lg:px-6 py-4 flex flex-col fixed left-0 right-0 top-[72px] bottom-0 z-20 overflow-y-auto lg:hidden"
     >
-      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="/index.html">
-        Home
-      </a>
-      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://iconwholesale.africa/">
-        Wholesale
-      </a>
-      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://theoutlet.ng/">
-        Retail
-      </a>
-      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://icontech.africa/">
-        Tech &amp; Ecommerce
-      </a>
-      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://vendor.obana.africa/">
+      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="/index.html"> Home </a>
+
+      <p class="mt-2 px-3 text-[11px] font-bold uppercase tracking-[2px] text-gray-400">
+        Our group
+      </p>
+      <a class="tap menu-link w-full pl-8 pr-3 mb-1 rounded-lg text-sm text-gray-600 hover:text-[#2c6e63] transition-all" href="https://iconwholesale.africa/"> Icon Wholesale </a>
+      <a class="tap menu-link w-full pl-8 pr-3 mb-1 rounded-lg text-sm text-gray-600 hover:text-[#2c6e63] transition-all" href="https://theoutlet.ng/"> Icon Retail &mdash; TheOutlet.NG </a>
+      <a class="tap menu-link w-full pl-8 pr-3 mb-1 rounded-lg text-sm text-gray-600 hover:text-[#2c6e63] transition-all" href="https://icontech.africa/"> Icon Tech &amp; Ecommerce </a>
+      <a class="tap menu-link w-full pl-8 pr-3 mb-1 rounded-lg text-sm text-gray-600 hover:text-[#2c6e63] transition-all" href="https://obana.africa/"> &mdash; Obana </a>
+      <a class="tap menu-link w-full pl-8 pr-3 mb-1 rounded-lg text-sm text-gray-600 hover:text-[#2c6e63] transition-all" href="https://thaja.africa/"> &mdash; Thaja </a>
+      <a class="tap menu-link w-full pl-8 pr-3 mb-1 rounded-lg text-sm text-gray-600 hover:text-[#2c6e63] transition-all" href="mailto:icontech@iconholding.africa"> &mdash; Icon Consulting </a>
+
+      <p class="mt-3 px-3 text-[11px] font-bold uppercase tracking-[2px] text-gray-400">
+        This site
+      </p>
+      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#flow"> How It Fits </a>
+      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#offer"> What We Do </a>
+      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#fit"> Where You Fit </a>
+      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="#contact"> Contact </a>
+
+      <a
+        class="tap mt-3 w-full justify-center rounded-lg bg-[#2c6e63] px-4 font-semibold text-white"
+        href="https://vendor.obana.africa/"
+      >
         Become a Vendor
-      </a>
-      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="https://salesforce.obana.africa/">
-        Sales Team
-      </a>
-      <a class="tap menu-link w-full px-3 mb-1 rounded-lg text-[#2c6e63] hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] transition-all" href="mailto:icontech@iconholding.africa">
-        Zoho Partnership
       </a>
     </div>
 
@@ -174,7 +358,8 @@
         <p>
           Builds the software the group trades on and sells it on its own
           terms: the Obana B2B marketplace, the Thaja storefront and POS
-          platform, and Zoho implementation through Icon Consulting.
+          platform, and the business software, e-commerce systems and Zoho
+          implementation Icon Consulting delivers.
         </p>
 
         <p class="mt-1 mb-3">
@@ -190,237 +375,375 @@
         </a> -->
       </div>
     </section>
-    <section id="group" class="scroll-mt-24 px-4 sm:px-6 py-16 bg-[#f5fef8]">
-      <div class="max-w-6xl mx-auto">
-        <h2 class="text-3xl lg:text-4xl font-bold text-center text-[#2c6e63]">
-          Subsidiaries &amp; Group Structure
+    <section id="group" class="scroll-mt-20 lg:scroll-mt-32 bg-[#f5fef8] px-4 py-16 sm:px-6 lg:py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-center text-xs font-bold uppercase tracking-[3px] text-gray-400">
+          The group
+        </p>
+        <h2 class="mt-3 text-center text-3xl font-bold text-[#2c6e63] lg:text-4xl">
+          Three businesses, one trade flow
         </h2>
-        <p class="mt-4 text-lg lg:text-xl text-gray-700 text-center max-w-3xl mx-auto">
-          Icon Holding trades through three subsidiaries. Each one runs its own
-          market, its own customers and its own platforms.
+        <p class="mx-auto mt-4 max-w-3xl text-center text-lg text-gray-700 lg:text-xl">
+          Icon Holding trades through three subsidiaries. Each runs its own
+          market and its own customers, and together they move a product from a
+          European factory to an African shopper.
         </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12">
-        <div class="flex flex-col bg-white rounded-2xl border border-gray-200 p-7 lg:p-8 shadow-sm">
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
           <div
-            class="w-14 h-14 shrink-0 rounded-full bg-[#2c6e63] text-white flex items-center justify-center font-bold text-lg tracking-wide"
-            aria-hidden="true"
+            class="flex flex-col rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md"
           >
-            IW
-          </div>
-          <h3 class="mt-5 text-xl lg:text-2xl font-bold text-[#2c6e63]">Icon Wholesale</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
-            Distribution &middot; B2B
-          </p>
-          <p class="mt-4 text-gray-600 grow">
-            The fashion distribution arm. It brings premium European manufacturers to African retailers at wholesale volumes, and supplies the rest of the group.
-          </p>
-          <a
-            href="https://iconwholesale.africa/"
-            target="_blank"
-            rel="noopener"
-            class="tap mt-4 font-semibold text-[#2c6e63] hover:underline"
-            >iconwholesale.africa &rarr;</a
-          >
-        </div>
-        <div class="flex flex-col bg-white rounded-2xl border border-gray-200 p-7 lg:p-8 shadow-sm">
-          <div
-            class="w-14 h-14 shrink-0 rounded-full bg-[#2c6e63] text-white flex items-center justify-center font-bold text-lg tracking-wide"
-            aria-hidden="true"
-          >
-            IR
-          </div>
-          <h3 class="mt-5 text-xl lg:text-2xl font-bold text-[#2c6e63]">Icon Retail</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
-            Retail &middot; B2C
-          </p>
-          <p class="mt-4 text-gray-600 grow">
-            Consumer retail, trading as TheOutlet.NG. It puts the same European brands in front of shoppers in Lagos, online and in store.
-          </p>
-          <a
-            href="https://theoutlet.ng/"
-            target="_blank"
-            rel="noopener"
-            class="tap mt-4 font-semibold text-[#2c6e63] hover:underline"
-            >theoutlet.ng &rarr;</a
-          >
-        </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-gray-200 p-7 lg:p-9 shadow-sm mt-6">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
-            <img
-              src="https://res.cloudinary.com/dfmigbgri/image/upload/v1757407268/Tech_and_Eccommerce_syuzbh.png"
-              alt="Icon Tech &amp; Ecommerce logo"
-              class="w-16 h-16 shrink-0 object-contain rounded-full border border-gray-200 bg-white"
-            />
-            <div>
-              <h3 class="text-xl lg:text-2xl font-bold text-[#2c6e63]">
-                Icon Tech &amp; Ecommerce
-              </h3>
-              <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
-                Technology &middot; E-commerce
-              </p>
+            <div
+              class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-lg font-bold tracking-wide text-white"
+              aria-hidden="true"
+            >
+              IW
             </div>
+            <h3 class="mt-5 text-xl font-bold text-[#2c6e63]">Icon Wholesale</h3>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
+              Distribution &middot; B2B
+            </p>
+            <p class="mt-4 grow text-gray-600">The fashion distribution arm. It brings premium European manufacturers to African retailers at wholesale volumes, and supplies the rest of the group.</p>
+            <a
+              href="https://iconwholesale.africa/"
+              target="_blank"
+              rel="noopener"
+              class="tap mt-4 font-semibold text-[#2c6e63] hover:underline"
+              >iconwholesale.africa &rarr;</a
+            >
+          </div>
+          <div
+            class="flex flex-col rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md"
+          >
+            <div
+              class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-lg font-bold tracking-wide text-white"
+              aria-hidden="true"
+            >
+              IR
+            </div>
+            <h3 class="mt-5 text-xl font-bold text-[#2c6e63]">Icon Retail</h3>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
+              Retail &middot; B2C
+            </p>
+            <p class="mt-4 grow text-gray-600">Consumer retail, trading as TheOutlet.NG. It puts the same European brands in front of shoppers in Lagos, online and in store.</p>
+            <a
+              href="https://theoutlet.ng/"
+              target="_blank"
+              rel="noopener"
+              class="tap mt-4 font-semibold text-[#2c6e63] hover:underline"
+              >theoutlet.ng &rarr;</a
+            >
+          </div>
+          <div
+            class="flex flex-col rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition-shadow hover:shadow-md"
+          >
+            <div
+              class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#2c6e63] text-lg font-bold tracking-wide text-white"
+              aria-hidden="true"
+            >
+              IT
+            </div>
+            <h3 class="mt-5 text-xl font-bold text-[#2c6e63]">Icon Tech &amp; Ecommerce</h3>
+            <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
+              Technology &middot; E-commerce
+            </p>
+            <p class="mt-4 grow text-gray-600">The technology arm. It builds and runs the platforms the rest of the group trades on, and sells them as products in their own right.</p>
+            <p class="mt-4 flex flex-wrap gap-2">
+              <span class="rounded-full bg-[#f5fef8] px-3 py-1 text-xs font-semibold text-[#2c6e63]">Obana</span>
+              <span class="rounded-full bg-[#f5fef8] px-3 py-1 text-xs font-semibold text-[#2c6e63]">Thaja</span>
+              <span class="rounded-full bg-[#f5fef8] px-3 py-1 text-xs font-semibold text-[#2c6e63]">Icon Consulting</span>
+            </p>
             <a
               href="https://icontech.africa/"
               target="_blank"
               rel="noopener"
-              class="tap sm:ml-auto font-semibold text-[#2c6e63] hover:underline"
+              class="tap mt-4 font-semibold text-[#2c6e63] hover:underline"
               >icontech.africa &rarr;</a
             >
           </div>
+        </div>
 
-          <p class="mt-5 text-gray-600 max-w-3xl">
-            The group's technology arm. It builds and runs the platforms the
-            rest of Icon Holding trades on, and sells them as products in their
-            own right. Three units sit under it.
-          </p>
+        <div class="mt-10 rounded-2xl border border-gray-200 bg-white/70 p-6 lg:p-8">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+            <img
+              src="https://res.cloudinary.com/dfmigbgri/image/upload/v1757407268/Tech_and_Eccommerce_syuzbh.png"
+              alt="Icon Tech &amp; Ecommerce logo"
+              class="h-14 w-14 shrink-0 rounded-full border border-gray-200 bg-white object-contain"
+            />
+            <div>
+              <h3 class="text-xl font-bold text-[#2c6e63]">
+                Inside Icon Tech &amp; Ecommerce
+              </h3>
+              <p class="mt-1 text-gray-600">
+                Three units build and run the platforms the group trades on.
+              </p>
+            </div>
+          </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
-          <div class="flex flex-col border-l-4 border-[#2c6e63] pl-4">
-            <h4 class="font-bold text-[17px]">Obana</h4>
-            <p class="mt-1 text-sm text-gray-600 grow">
-              Sub-Saharan Africa's fashion and beauty B2B marketplace, with its vendor portal and its sales-partner network.
-            </p>
-            <a
-              href="https://obana.africa/"
-              target="_blank"
-              rel="noopener"
-              class="tap text-sm font-semibold text-[#2c6e63] hover:underline"
-              >obana.africa &rarr;</a
-            >
-          </div>
-          <div class="flex flex-col border-l-4 border-[#2c6e63] pl-4">
-            <h4 class="font-bold text-[17px]">Thaja</h4>
-            <p class="mt-1 text-sm text-gray-600 grow">
-              Storefront, point of sale and merchant dashboard &mdash; everything a merchant needs to open an online store in Africa and sell from it.
-            </p>
-            <a
-              href="https://thaja.africa/"
-              target="_blank"
-              rel="noopener"
-              class="tap text-sm font-semibold text-[#2c6e63] hover:underline"
-              >thaja.africa &rarr;</a
-            >
-          </div>
-          <div class="flex flex-col border-l-4 border-[#2c6e63] pl-4">
-            <h4 class="font-bold text-[17px]">Icon Consulting</h4>
-            <p class="mt-1 text-sm text-gray-600 grow">
-              Our Zoho practice. An official Zoho Partner, implementing and integrating the Zoho suite for African businesses so their operations run on one system instead of several.
-            </p>
-            <div class="flex items-center gap-3 mt-3">
-              <img
-                src="https://res.cloudinary.com/dfmigbgri/image/upload/v1757406853/authorized-badge-new_gwgqcw.png"
-                alt="Authorized Zoho Partner badge"
-                class="h-9 w-auto object-contain"
-              />
-              <a
-                href="mailto:icontech@iconholding.africa"
-                class="tap text-sm font-semibold text-[#2c6e63] hover:underline"
-                >Talk to us &rarr;</a
+          <div class="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-3">
+            <div class="rounded-xl border border-gray-200 bg-white p-6">
+              <h4 class="text-lg font-bold text-[#2c6e63]">Obana</h4>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
+                B2B marketplace
+              </p>
+              <p class="mt-3 text-sm text-gray-600">Sub-Saharan Africa's fashion and beauty B2B marketplace, with its vendor portal and its sales-partner network.</p>
+              <a href="https://obana.africa/" target="_blank" rel="noopener" class="tap text-sm font-semibold text-[#2c6e63] hover:underline">obana.africa &rarr;</a
+              >
+            </div>
+            <div class="rounded-xl border border-gray-200 bg-white p-6">
+              <h4 class="text-lg font-bold text-[#2c6e63]">Thaja</h4>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
+                Storefront &amp; POS
+              </p>
+              <p class="mt-3 text-sm text-gray-600">Storefront, point of sale and merchant dashboard &mdash; everything a merchant needs to open an online store in Africa and sell from it.</p>
+              <a href="https://thaja.africa/" target="_blank" rel="noopener" class="tap text-sm font-semibold text-[#2c6e63] hover:underline">thaja.africa &rarr;</a
+              >
+            </div>
+            <div class="rounded-xl border border-gray-200 bg-white p-6">
+              <h4 class="text-lg font-bold text-[#2c6e63]">Icon Consulting</h4>
+              <p class="mt-1 text-xs font-semibold uppercase tracking-[2px] text-gray-400">
+                Software &amp; systems
+              </p>
+              <p class="mt-3 text-sm text-gray-600">Builds business software to order, sets up and advises on e-commerce systems, and implements the Zoho suite &mdash; so a company's operations run on one system instead of several.</p>
+              <a href="mailto:icontech@iconholding.africa" class="tap text-sm font-semibold text-[#2c6e63] hover:underline">Talk to us &rarr;</a
               >
             </div>
           </div>
+
+          <div class="mt-7 flex flex-col items-center gap-4 border-t border-gray-100 pt-6 sm:flex-row">
+            <img
+              src="https://res.cloudinary.com/dfmigbgri/image/upload/v1757406853/authorized-badge-new_gwgqcw.png"
+              alt="Authorized Zoho Partner badge"
+              class="h-9 w-auto object-contain"
+            />
+            <p class="text-sm text-gray-600">
+              Alongside its software and e-commerce work, Icon Consulting is an
+              official Zoho Partner.
+            </p>
+            <a
+              href="https://www.zoho.com/partners/work-with-partner.html?src=dd"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="tap font-semibold text-[#2c6e63] hover:underline sm:ml-auto"
+              >Discover our Zoho partnership &rarr;</a
+            >
           </div>
         </div>
+      </div>
+    </section>
+    <section id="flow" class="scroll-mt-20 bg-[#0f3b34] px-4 py-16 sm:px-6 lg:scroll-mt-32 lg:py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-center text-xs font-bold uppercase tracking-[3px] text-white/40">
+          How it fits together
+        </p>
+        <h2 class="mt-3 text-center text-3xl font-bold text-white lg:text-4xl">
+          One product, three businesses
+        </h2>
+        <p class="mx-auto mt-4 max-w-3xl text-center text-lg text-white/70">
+          The subsidiaries are not separate ventures that happen to share a
+          name. Each one picks up where the last leaves off.
+        </p>
 
-        <div class="text-center">
-          <a
-            href="https://www.zoho.com/partners/work-with-partner.html?src=dd"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-block bg-[#2c6e63] px-8 py-3 mt-10 rounded-[30px] text-white text-[15px] font-bold hover:bg-transparent hover:border hover:border-[#2c6e63] hover:text-[#2c6e63] tracking-[2px] transition-all"
+        <ol class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <li class="relative flex flex-col rounded-2xl bg-white/5 p-7 ring-1 ring-white/10">
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-full bg-[#f5fef8] text-lg font-bold text-[#0f3b34]"
+              aria-hidden="true"
+              >1</span
+            >
+            <h3 class="mt-5 text-xl font-bold text-white">Source</h3>
+            <p class="mt-3 text-white/70">Icon Wholesale buys from European manufacturers and lands the stock in Africa, at the volumes a distributor needs.</p>
+          </li>
+          <li class="relative flex flex-col rounded-2xl bg-white/5 p-7 ring-1 ring-white/10">
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-full bg-[#f5fef8] text-lg font-bold text-[#0f3b34]"
+              aria-hidden="true"
+              >2</span
+            >
+            <h3 class="mt-5 text-xl font-bold text-white">Sell</h3>
+            <p class="mt-3 text-white/70">Obana moves it on to retailers across Sub-Saharan Africa. TheOutlet.NG sells it to shoppers directly in Lagos.</p>
+          </li>
+          <li class="relative flex flex-col rounded-2xl bg-white/5 p-7 ring-1 ring-white/10">
+            <span
+              class="flex h-11 w-11 items-center justify-center rounded-full bg-[#f5fef8] text-lg font-bold text-[#0f3b34]"
+              aria-hidden="true"
+              >3</span
+            >
+            <h3 class="mt-5 text-xl font-bold text-white">Run</h3>
+            <p class="mt-3 text-white/70">Icon Tech builds and runs the platforms both of those sell on, and Icon Consulting puts the systems behind them in order.</p>
+          </li>
+        </ol>
+
+        <p class="mt-10 text-center text-sm text-white/50">
+          Which is why a retailer buying on Obana, a shopper on TheOutlet.NG and
+          a merchant running Thaja are all dealing with the same group.
+        </p>
+      </div>
+    </section>
+
+
+    <section id="offer" class="scroll-mt-20 bg-white px-4 py-16 sm:px-6 lg:scroll-mt-32 lg:py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-center text-xs font-bold uppercase tracking-[3px] text-gray-400">
+          What we do
+        </p>
+        <h2 class="mt-3 text-center text-3xl font-bold text-[#2c6e63] lg:text-4xl">
+          Empowering African trade
+        </h2>
+        <p class="mx-auto mt-4 max-w-3xl text-center text-lg text-gray-700">
+          What each arm actually offers, and who it is for.
+        </p>
+
+        <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            class="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
           >
-            Discover Our Zoho Partnership
+            <img src="https://res.cloudinary.com/digm76oyr/image/upload/v1727887185/1705068627545_qwa5cg.png" alt="Wholesale distribution" class="h-44 w-full object-cover" />
+            <div class="flex grow flex-col p-6">
+              <span
+                class="w-fit rounded-full bg-[#f5fef8] px-3 py-1 text-xs font-bold uppercase tracking-[2px] text-[#2c6e63]"
+                >Wholesale</span
+              >
+              <h3 class="mt-4 text-xl font-bold">Distribution</h3>
+              <p class="mt-2 text-gray-600">European manufacturers brought to African retailers, with the supplier network and logistics to keep stock moving.</p>
+              <ul class="mt-4 grow space-y-1 text-sm text-gray-600">
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>Supplier network</li>
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>Bulk sales and wholesale pricing</li>
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>Reliable supply chain</li>
+              </ul>
+              <a
+                href="https://iconwholesale.africa/"
+                target="_blank"
+                rel="noopener"
+                class="tap mt-4 font-semibold text-[#2c6e63] hover:underline"
+                >Explore Icon Wholesale &rarr;</a
+              >
+            </div>
+          </div>
+          <div
+            class="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+          >
+            <img src="https://res.cloudinary.com/digm76oyr/image/upload/v1727889317/iStock-1140559494_vd8qoi.jpg" alt="Consumer retail" class="h-44 w-full object-cover" />
+            <div class="flex grow flex-col p-6">
+              <span
+                class="w-fit rounded-full bg-[#f5fef8] px-3 py-1 text-xs font-bold uppercase tracking-[2px] text-[#2c6e63]"
+                >Retail</span
+              >
+              <h3 class="mt-4 text-xl font-bold">Consumer retail</h3>
+              <p class="mt-2 text-gray-600">Retail built for the shopper: the brands they want, in stock, with a buying experience that works online and in store.</p>
+              <ul class="mt-4 grow space-y-1 text-sm text-gray-600">
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>Omnichannel retail</li>
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>Authentic European brands</li>
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>Secure payment options</li>
+              </ul>
+              <a
+                href="https://theoutlet.ng/"
+                target="_blank"
+                rel="noopener"
+                class="tap mt-4 font-semibold text-[#2c6e63] hover:underline"
+                >Shop TheOutlet.NG &rarr;</a
+              >
+            </div>
+          </div>
+          <div
+            class="flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-shadow hover:shadow-md"
+          >
+            <img src="https://res.cloudinary.com/digm76oyr/image/upload/v1727888079/what-are-the-types-of-ecommerce-services_s0taxa.jpg" alt="Technology and e-commerce" class="h-44 w-full object-cover" />
+            <div class="flex grow flex-col p-6">
+              <span
+                class="w-fit rounded-full bg-[#f5fef8] px-3 py-1 text-xs font-bold uppercase tracking-[2px] text-[#2c6e63]"
+                >Technology</span
+              >
+              <h3 class="mt-4 text-xl font-bold">Technology &amp; software</h3>
+              <p class="mt-2 text-gray-600">The platforms behind it all, available to other businesses too &mdash; plus software and e-commerce systems built to order.</p>
+              <ul class="mt-4 grow space-y-1 text-sm text-gray-600">
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>B2B marketplace and vendor portals</li>
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>Storefront and POS for merchants</li>
+              <li class="flex gap-2"><span class="text-[#2c6e63]" aria-hidden="true">&#10003;</span>Business software, e-commerce systems and Zoho</li>
+              </ul>
+              <a
+                href="https://icontech.africa/"
+                target="_blank"
+                rel="noopener"
+                class="tap mt-4 font-semibold text-[#2c6e63] hover:underline"
+                >Explore Icon Tech &amp; Ecommerce &rarr;</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="fit" class="scroll-mt-20 bg-[#f5fef8] px-4 py-16 sm:px-6 lg:scroll-mt-32 lg:py-20">
+      <div class="mx-auto max-w-6xl">
+        <p class="text-center text-xs font-bold uppercase tracking-[3px] text-gray-400">
+          Where you fit
+        </p>
+        <h2 class="mt-3 text-center text-3xl font-bold text-[#2c6e63] lg:text-4xl">
+          Which part of the group do you need?
+        </h2>
+        <p class="mx-auto mt-4 max-w-3xl text-center text-lg text-gray-700">
+          Six ways people come to Icon Holding. Pick the one that sounds like you.
+        </p>
+
+        <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <a
+            href="https://obana.africa/" target="_blank" rel="noopener"
+            class="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-[#2c6e63] hover:shadow-md"
+          >
+            <span class="text-xs font-bold uppercase tracking-[2px] text-gray-400">Retailer</span>
+            <span class="mt-2 text-lg font-bold text-gray-900">I need stock for my shop</span>
+            <span class="mt-2 grow text-sm text-gray-600">Buy wholesale from vetted vendors on the B2B marketplace.</span>
+            <span class="mt-4 font-semibold text-[#2c6e63] group-hover:underline">Obana &rarr;</span>
+          </a>
+          <a
+            href="https://theoutlet.ng/" target="_blank" rel="noopener"
+            class="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-[#2c6e63] hover:shadow-md"
+          >
+            <span class="text-xs font-bold uppercase tracking-[2px] text-gray-400">Shopper</span>
+            <span class="mt-2 text-lg font-bold text-gray-900">I am buying for myself</span>
+            <span class="mt-2 grow text-sm text-gray-600">European brands, in stock in Lagos, online or in store.</span>
+            <span class="mt-4 font-semibold text-[#2c6e63] group-hover:underline">TheOutlet.NG &rarr;</span>
+          </a>
+          <a
+            href="https://thaja.africa/" target="_blank" rel="noopener"
+            class="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-[#2c6e63] hover:shadow-md"
+          >
+            <span class="text-xs font-bold uppercase tracking-[2px] text-gray-400">Merchant</span>
+            <span class="mt-2 text-lg font-bold text-gray-900">I want my own online store</span>
+            <span class="mt-2 grow text-sm text-gray-600">Storefront, point of sale and a dashboard to run it from.</span>
+            <span class="mt-4 font-semibold text-[#2c6e63] group-hover:underline">Thaja &rarr;</span>
+          </a>
+          <a
+            href="mailto:icontech@iconholding.africa"
+            class="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-[#2c6e63] hover:shadow-md"
+          >
+            <span class="text-xs font-bold uppercase tracking-[2px] text-gray-400">Business</span>
+            <span class="mt-2 text-lg font-bold text-gray-900">I need software or a system built</span>
+            <span class="mt-2 grow text-sm text-gray-600">Business software, e-commerce systems and Zoho implementation.</span>
+            <span class="mt-4 font-semibold text-[#2c6e63] group-hover:underline">Icon Consulting &rarr;</span>
+          </a>
+          <a
+            href="https://vendor.obana.africa/" target="_blank" rel="noopener"
+            class="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-[#2c6e63] hover:shadow-md"
+          >
+            <span class="text-xs font-bold uppercase tracking-[2px] text-gray-400">Supplier</span>
+            <span class="mt-2 text-lg font-bold text-gray-900">I want to sell on Obana</span>
+            <span class="mt-2 grow text-sm text-gray-600">List your products and reach retailers across the region.</span>
+            <span class="mt-4 font-semibold text-[#2c6e63] group-hover:underline">Vendor portal &rarr;</span>
+          </a>
+          <a
+            href="https://salesforce.obana.africa/" target="_blank" rel="noopener"
+            class="group flex flex-col rounded-2xl border border-gray-200 bg-white p-6 transition-all hover:-translate-y-0.5 hover:border-[#2c6e63] hover:shadow-md"
+          >
+            <span class="text-xs font-bold uppercase tracking-[2px] text-gray-400">Sales partner</span>
+            <span class="mt-2 text-lg font-bold text-gray-900">I want to sell for Obana</span>
+            <span class="mt-2 grow text-sm text-gray-600">Earn on what you sell through the sales-partner network.</span>
+            <span class="mt-4 font-semibold text-[#2c6e63] group-hover:underline">Sales partners &rarr;</span>
           </a>
         </div>
       </div>
     </section>
 
-    <section class="px-6 py-1 bg-white">
-      <h1 class="text-center text-base lg:text-[28px] font-[400] text-green-800 mb-12 mt-6">
-        Empowering African Trade with Cutting-Edge Solutions
-      </h1>
-      <!-- What each subsidiary actually offers -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        <div class="bg-white rounded-lg overflow-hidden shadow-lg flex flex-col">
-          <img
-            src="https://res.cloudinary.com/digm76oyr/image/upload/v1727887185/1705068627545_qwa5cg.png"
-            alt="Wholesale distribution"
-            class="w-full h-48 object-cover"
-          />
-          <div class="p-6 flex flex-col grow">
-            <h2 class="text-xl font-bold mb-2">Wholesale Distribution</h2>
-            <p class="text-gray-600 mb-4">
-              European manufacturers brought to African retailers, with the supplier network and logistics to keep stock moving.
-            </p>
-            <ul class="text-gray-600 mb-4 grow">
-              <li class="mb-1">&#10003; Supplier network</li>
-              <li class="mb-1">&#10003; Bulk sales and wholesale pricing</li>
-              <li>&#10003; Reliable supply chain</li>
-            </ul>
-            <a
-              href="https://iconwholesale.africa/"
-              target="_blank"
-              rel="noopener"
-              class="tap text-green-800 font-semibold"
-              >Explore Icon Wholesale</a
-            >
-          </div>
-        </div>
-        <div class="bg-white rounded-lg overflow-hidden shadow-lg flex flex-col">
-          <img
-            src="https://res.cloudinary.com/digm76oyr/image/upload/v1727889317/iStock-1140559494_vd8qoi.jpg"
-            alt="Consumer retail"
-            class="w-full h-48 object-cover"
-          />
-          <div class="p-6 flex flex-col grow">
-            <h2 class="text-xl font-bold mb-2">Consumer Retail</h2>
-            <p class="text-gray-600 mb-4">
-              Retail built for the shopper: the brands they want, in stock, with a buying experience that works online and in store.
-            </p>
-            <ul class="text-gray-600 mb-4 grow">
-              <li class="mb-1">&#10003; Omnichannel retail</li>
-              <li class="mb-1">&#10003; Authentic European brands</li>
-              <li>&#10003; Secure payment options</li>
-            </ul>
-            <a
-              href="https://theoutlet.ng/"
-              target="_blank"
-              rel="noopener"
-              class="tap text-green-800 font-semibold"
-              >Shop TheOutlet.NG</a
-            >
-          </div>
-        </div>
-        <div class="bg-white rounded-lg overflow-hidden shadow-lg flex flex-col">
-          <img
-            src="https://res.cloudinary.com/digm76oyr/image/upload/v1727888079/what-are-the-types-of-ecommerce-services_s0taxa.jpg"
-            alt="Technology and e-commerce"
-            class="w-full h-48 object-cover"
-          />
-          <div class="p-6 flex flex-col grow">
-            <h2 class="text-xl font-bold mb-2">Technology &amp; E-commerce</h2>
-            <p class="text-gray-600 mb-4">
-              The platforms behind it all, available to other businesses too: marketplaces, storefronts, point of sale and Zoho implementation.
-            </p>
-            <ul class="text-gray-600 mb-4 grow">
-              <li class="mb-1">&#10003; B2B marketplace and vendor portals</li>
-              <li class="mb-1">&#10003; Storefront and POS for merchants</li>
-              <li>&#10003; Zoho implementation and integration</li>
-            </ul>
-            <a
-              href="https://icontech.africa/"
-              target="_blank"
-              rel="noopener"
-              class="tap text-green-800 font-semibold"
-              >Explore Icon Tech &amp; Ecommerce</a
-            >
-          </div>
-        </div>
-      </div>
-    </section>
 
     <section class="px-4 lg:px-12 py-8 lg:py-0 lg:h-[100vh] bg-[#f5fef8]">
       <div
@@ -456,7 +779,7 @@
       </div>
     </section>
 
-    <section class="lg:px-0 lg:h-[80vh] mx-auto px-6 py-16">
+    <section id="footprint" class="scroll-mt-20 lg:scroll-mt-32 lg:px-0 lg:h-[80vh] mx-auto px-6 py-16">
       <div class="">
         <h1 class="text-[30px] text-center lg:text-[52px] font-bold">
           Our growing footprint
@@ -568,7 +891,7 @@
         </div>
       </div>
     </section>
-    <section class="px-4 py-10 lg:py-12 mx-auto">
+    <section id="brands" class="scroll-mt-20 lg:scroll-mt-32 px-4 py-10 lg:py-12 mx-auto">
   <h1 class="text-center font-[700] text-[26px] sm:text-[30px] lg:text-[52px]">
     A glance at our partner brands
   </h1>
@@ -629,7 +952,7 @@
   </div>
 </section>
 
-    <section class="bg-gray-100">
+    <section id="contact" class="scroll-mt-20 lg:scroll-mt-32 bg-gray-100">
   <div class="flex flex-col lg:flex-row">
     <div class="lg:w-[55%] flex px-4 lg:px-20 flex-col items-start py-16 lg:py-36">
       <h1 class="font-[700] text-[40px] lg:text-[60px] mb-4">Get in touch</h1>
@@ -753,7 +1076,17 @@
         // Ensure the mobile menu is hidden initially
         mobileMenu.classList.add("hidden");
 
+        // The header grows a row during the festive window, so measure it
+        // rather than trusting a hard-coded offset.
+        function syncMenuOffset() {
+          var header = document.querySelector("header");
+          if (header) mobileMenu.style.top = header.offsetHeight + "px";
+        }
+        syncMenuOffset();
+        window.addEventListener("resize", syncMenuOffset);
+
         mobileMenuButton.addEventListener("click", function () {
+          syncMenuOffset();
           mobileMenu.classList.toggle("hidden");
         });
 
@@ -764,6 +1097,49 @@
           });
         });
       });
+    </script>
+    <script>
+      /* Festive layer. Change these two dates to move or repeat the window;
+         outside it this script returns immediately and adds nothing. */
+      (function () {
+        var FROM = Date.UTC(2026, 11, 1); // 1 Dec 2026
+        var UNTIL = Date.UTC(2027, 0, 2, 23, 59, 59); // end of 2 Jan 2027
+        var now = Date.now();
+        if (now < FROM || now > UNTIL) return;
+
+        document.addEventListener("DOMContentLoaded", function () {
+          var header = document.querySelector("header");
+          if (header) {
+            var bar = document.createElement("div");
+            bar.className = "xmas-bar";
+            bar.innerHTML =
+              '<span aria-hidden="true">&#10052;</span>' +
+              "Season\u2019s greetings from Icon Holding" +
+              '<span aria-hidden="true">&#10052;</span>';
+            header.insertBefore(bar, header.firstChild);
+            window.dispatchEvent(new Event("resize"));
+          }
+
+          // Decoration only, so it sits out entirely when motion is unwelcome.
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+          var snow = document.createElement("div");
+          snow.className = "xmas-snow";
+          snow.setAttribute("aria-hidden", "true");
+          for (var i = 0; i < 14; i++) {
+            var flake = document.createElement("span");
+            flake.className = "xmas-flake";
+            flake.textContent = "\u2744";
+            flake.style.left = Math.random() * 94 + "%";
+            flake.style.fontSize = 7 + Math.random() * 9 + "px";
+            flake.style.animationDuration = 10 + Math.random() * 11 + "s";
+            flake.style.animationDelay = -Math.random() * 20 + "s";
+            flake.style.setProperty("--drift", Math.random() * 80 - 40 + "px");
+            snow.appendChild(flake);
+          }
+          document.body.appendChild(snow);
+        });
+      })();
     </script>
     <script type="text/javascript" id="zsiqchat">var $zoho=$zoho || {};$zoho.salesiq = $zoho.salesiq || {widgetcode: "siqf496fa49c70a3de67a85f0e3ceb80621fa911025996d633d43e5e232cada29ac", values:{},ready:function(){}};var d=document;s=d.createElement("script");s.type="text/javascript";s.id="zsiqscript";s.defer=true;s.src="https://salesiq.zohopublic.com/widget";t=d.getElementsByTagName("script")[0];t.parentNode.insertBefore(s,t);</script>
   </body>
